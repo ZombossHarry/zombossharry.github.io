@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Hanrui Zhang, Xiamen University. Graph neural networks for atomic forces and relaxed energies on catalyst surfaces.">
+  <meta name="theme-color" content="#fbfaf7">
+  <title>Hanrui Zhang · Xiamen University</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="surface.js" defer></script>
+</head>
+<body id="top">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></symbol>
+    <symbol id="email" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="campus" viewBox="0 0 24 24"><path d="M2 9V8l10-5 10 5v1H2Zm2 10h16M2 22h20M5 12v4.5M9.7 12v4.5m4.6-4.5v4.5M19 12v4.5"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><ellipse cx="12" cy="12" rx="4.2" ry="9.7"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.57.11.78-.24.78-.55v-2.14c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.11-.75.4-1.26.73-1.55-2.55-.29-5.23-1.27-5.23-5.69 0-1.25.45-2.28 1.18-3.09-.12-.29-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a10.94 10.94 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.76.12 3.05.73.81 1.18 1.84 1.18 3.09 0 4.43-2.69 5.39-5.25 5.68.41.36.78 1.05.78 2.13v3.17c0 .31.21.67.79.55A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="#top" aria-label="Back to top" data-zh-label="回到顶部"><img src="mark.svg" width="37" height="37" alt=""></a>
+    <nav aria-label="Main" data-zh-label="导航">
+      <a href="#about" data-zh="简介">About</a>
+      <a href="#research" data-zh="研究">Research</a>
+      <button type="button" id="language" aria-label="切换到中文" hidden><svg aria-hidden="true"><use href="#globe"/></svg><span lang="zh-CN">中文</span></button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="intro" id="about" aria-labelledby="name">
+      <div class="bio">
+        <h1 id="name">Hanrui Zhang</h1>
+        <a href="https://en.xmu.edu.cn/" class="affiliation" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#campus"/></svg><span data-zh="厦门大学">Xiamen University</span><svg class="out" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <p data-zh="我用图神经网络研究分子与催化剂表面的相互作用。我关心的是，从原子的初始排列中，能否预测每个原子受到的力，以及结构弛豫后的能量。">I use graph neural networks to study how molecules interact with catalyst surfaces. I’m interested in what the initial arrangement of atoms can tell us about atomic forces and the energy after relaxation.</p>
+        <div class="contact">
+          <span id="address" aria-label="University email, masked in this preview" data-zh-label="预览已隐藏学号">
+            <svg aria-hidden="true"><use href="#email"/></svg><span>••••••@stu.xmu.edu.cn</span>
+          </span>
+          <a href="https://github.com/ZombossHarry" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="out" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </div>
+      </div>
+      <figure>
+        <canvas id="scene" width="1120" height="872" role="img" tabindex="0" aria-describedby="caption" aria-label="Schematic of carbon monoxide above a metal surface. Drag or use the arrow keys to rotate. Press Home to reset." data-zh-label="金属表面吸附一氧化碳的示意图。拖动或按方向键旋转，按 Home 键复位。"></canvas>
+        <figcaption id="caption">
+          <span data-zh="金属表面的 CO 吸附示意图">CO on a metal surface</span>
+          <button type="button" id="reset" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1.7 7M4 4v6h6"/></svg>
+            <span data-zh="重置视角">Reset view</span>
+          </button>
+          <span id="hint" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7c-4 .8-6 2.4-6 4.6 0 3 4.6 5.3 10 5.3s10-2.3 10-5.3c0-2.1-2.4-3.9-6-4.6M8 13l4 4-4 4"/></svg><span data-zh="拖动旋转">Drag to rotate</span></span>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="research" aria-labelledby="topics">
+      <h2 id="topics" data-zh="研究兴趣">Research interests</h2>
+      <div class="topics">
+        <article>
+          <svg class="diagram" viewBox="0 0 95 70" aria-hidden="true">
+            <g class="guide"><path d="M4 53h86M7 39h81M12 25h69"/></g>
+            <path d="M4 49C11 47 15 20 27 25S40 50 53 40 69 13 78 19 85 31 90 32"/>
+            <path d="M4 57C14 54 19 34 29 36S43 61 58 48 71 24 81 30 85 36 90 37" opacity=".44"/>
+            <g class="vectors"><path d="m26 25 8-16m-8 5 8-5 1 9M55 40l11 15m-9-3 9 3 1-9"/></g>
+            <circle cx="26" cy="25" r="4"/><circle cx="55" cy="40" r="4"/>
+          </svg>
+          <div>
+            <h3 data-zh="原子受力">Atomic forces</h3>
+            <p data-zh="我用 Open Catalyst 2020 数据集分别考察力的大小和方向预测，比较模型在弱受力和强受力构型上的表现。">Using the Open Catalyst 2020 dataset, I study how errors in force magnitude and direction change between weak and strong forces.</p>
+          </div>
+        </article>
+        <article>
+          <svg class="diagram" viewBox="0 0 95 70" aria-hidden="true">
+            <g class="guide"><path d="M6 13v47h84M14 19h68M14 36h68M14 51h68"/></g>
+            <path d="M9 8C19 17 21 36 34 35S47 17 56 32 69 69 89 16"/>
+            <g class="vectors"><path d="M16 17h54M34 35h36M71 19v14m-3-11 3-4 3 4m-6 8 3 4 3-4" stroke-dasharray="2.8 3.8" /></g>
+            <circle cx="16" cy="17" r="4"/><circle cx="34" cy="35" r="4"/>
+          </svg>
+          <div>
+            <h3 data-zh="弛豫能量">Relaxed energies</h3>
+            <p data-zh="同一个分子以不同姿态吸附在表面时，我研究模型能否仅凭初始构型，判断哪一种弛豫后的能量更低。">I test whether a model can use two starting poses of the same molecule on a surface to predict which will relax to a lower energy.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© Hanrui Zhang</span>
+    <a href="#top"><span data-zh="回到顶部">Back to top</span> ↑</a>
+  </footer>
+</body>
+</html>
